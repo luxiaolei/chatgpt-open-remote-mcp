@@ -115,6 +115,19 @@
 
   <p id="message" role="status" aria-live="polite"></p>
 
+  <details class="card" id="first-setup">
+    <summary>首次设置指南：把这台 Mac 连接到 ChatGPT</summary>
+    <ol>
+      <li><strong>授权文件夹。</strong>打开“电脑设置”，选择要访问的文件夹，再点击“保存权限并重启服务”。首次可保持只读；各账号共用这些权限，任意命令不受文件夹范围限制。</li>
+      <li><strong>准备隧道和密钥。</strong>在对应账号的 <a href="https://platform.openai.com/settings/organization/tunnels" target="_blank" rel="noopener">OpenAI 隧道设置</a>创建或复用隧道，并在 <a href="https://platform.openai.com/settings/organization/api-keys" target="_blank" rel="noopener">API Key 设置</a>准备运行密钥。隧道需关联目标 ChatGPT 工作区；创建需 Tunnels Read + Manage，运行与选择需 Tunnels Read + Use。</li>
+      <li><strong>连接本机隧道。</strong>打开“账号与连接” → “添加账号”，填写备注、隧道 ID 和运行 API Key，点击“保存并连接”，等待“在线”。密钥只在本机表单输入，不要发到聊天中。</li>
+      <li><strong>添加 ChatGPT 连接。</strong>在对应账号的 <a href="https://chatgpt.com/plugins" target="_blank" rel="noopener">插件页面</a>添加自定义 MCP 服务，选择 Tunnel 和同一个隧道 ID。默认本机配置使用 No Auth；若管理员配置了认证，请按实际配置填写。</li>
+      <li><strong>验证完成。</strong>在聊天中选中该连接，请它调用 <code>system.info</code> 核对主机，再用 <code>fs.list</code> 列出刚授权的文件夹。聊天端实际调用成功才算完成；只连接电脑无需配置“项目与任务”。</li>
+    </ol>
+    <p class="muted">本机在线但隧道未连接：检查网络及运行密钥；日志出现 <code>401 invalid_api_key</code> 时需更换有效 Key，反复重启无法修复。管理页暂未提供已有账号的 Key 更换入口。</p>
+    <p class="muted">管理页登录失效时，重新打开 Mac 应用。<a href="https://github.com/luxiaolei/chatgpt-open-remote-mcp/blob/main/docs/MAC-FIRST-SETUP.zh-CN.md" target="_blank" rel="noopener">完整安装与故障排查指南</a> · <a href="https://developers.openai.com/api/docs/guides/secure-mcp-tunnels" target="_blank" rel="noopener">OpenAI 官方隧道说明</a></p>
+  </details>
+
   <nav class="tabs" role="tablist" aria-label="控制台页面">
     <button id="tab-projects" role="tab" aria-controls="bridge" aria-selected="true" type="button">项目与任务</button>
     <button id="tab-accounts" role="tab" aria-controls="accounts-section" aria-selected="false" type="button">账号与连接</button>

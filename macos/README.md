@@ -1,5 +1,7 @@
 # Mac local dashboard preview
 
+New users: follow the [中文首次设置指南](../docs/MAC-FIRST-SETUP.zh-CN.md).
+
 This is an Apple Silicon/macOS local preview. It packages the existing MCP server,
 Node.js, and the repository-pinned OpenAI `tunnel-client` into a drag-and-drop DMG.
 The app opens a local browser dashboard; macOS LaunchAgents keep the dashboard

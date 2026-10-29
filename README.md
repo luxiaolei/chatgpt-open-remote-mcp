@@ -1,5 +1,7 @@
 # chatgpt-mcp
 
+**Mac 首次使用：** [中文安装与连接指南](docs/MAC-FIRST-SETUP.zh-CN.md) · [Mac 应用构建说明](macos/README.md)。管理页顶部也提供“首次设置指南”。
+
 ## Human-interface specification authority
 
 The owner-approved [Regular/Pro and Inspect requirements](SPEC.md#human-facing-experience-and-inspect-owner-approved-2026-09-14)
