@@ -39,10 +39,12 @@ const processSchema = z.object({
 });
 
 function success(structuredContent: Record<string, unknown>, message?: string): CallToolResult {
+  // Gemini Mac Tasks read the text block even when structuredContent is present.
+  const text = process.env.CHATGPT_MCP_TEXT_RESULTS === 'json'
+    ? JSON.stringify(structuredContent)
+    : message ?? 'ok';
   return {
-    // structuredContent is the canonical machine-readable result. Keep the text
-    // part compact so large stdout/file results are not duplicated on the wire.
-    content: [{ type: 'text', text: message ?? 'ok' }],
+    content: [{ type: 'text', text }],
     structuredContent,
   };
 }
